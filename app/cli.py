@@ -42,24 +42,16 @@ def falla(msg):
 
 
 def _listas_de_la_pagina():
-    """Lee las listas de index.html (la página) para no tener copias que se desfasen."""
-    with open(os.path.join(AQUI, "index.html"), encoding="utf-8") as f:
-        html = f.read()
-
-    def bloque(nombre, abre, cierra):
-        m = re.search(r"const %s = \%s(.*?)\%s;" % (nombre, abre, cierra), html, re.S)
-        if not m:
-            falla("no encuentro 'const %s' en index.html" % nombre)
-        return m.group(1)
-
-    pares = lambda txt: re.findall(r'\["(\w+)",', txt)  # noqa: E731
-    llaves = lambda txt: re.findall(r"(\w+):\s*[\[\"]", txt)  # noqa: E731
-    sin_nov = re.search(r'const SIN_NOVEDAD = "([^"]+)"', html)
-    if not sin_nov:
-        falla("no encuentro 'const SIN_NOVEDAD' en index.html")
-    return (pares(bloque("ETAPAS", "[", "]")), llaves(bloque("RESULTADOS", "{", "}")),
-            llaves(bloque("ALERTAS", "{", "}")), llaves(bloque("TIPOS_HIST", "{", "}")),
-            pares("[" + bloque("MODALIDADES", "[", "]")), pares("[" + bloque("CONTRATOS", "[", "]")), sin_nov.group(1))
+    """Lee las listas de lists.js (las mismas que usa la página) para no tener copias que se desfasen."""
+    with open(os.path.join(AQUI, "lists.js"), encoding="utf-8") as f:
+        txt = f.read()
+    try:
+        d = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+        ids = lambda pares: [p[0] for p in pares]  # noqa: E731
+        return (ids(d["ETAPAS"]), list(d["RESULTADOS"]), list(d["ALERTAS"]), list(d["TIPOS_HIST"]),
+                ids(d["MODALIDADES"]), ids(d["CONTRATOS"]), d["SIN_NOVEDAD"])
+    except (ValueError, KeyError) as e:
+        falla("lists.js: lo que va entre llaves debe ser JSON con todas las listas (%r)" % e)
 
 
 ETAPAS, RESULTADOS, ALERTAS, TIPOS_HIST, MODALIDADES, CONTRATOS, SIN_NOVEDAD = _listas_de_la_pagina()

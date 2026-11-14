@@ -130,7 +130,8 @@ README.md      esta guía
 ```
 app/
   crm.db                    la base: vacantes, empresas, historial (no se sube a git)
-  index.html                la página del CRM
+  index.html   page.js      la página del CRM y su código
+  lists.js                  etapas, resultados, alertas y demás listas válidas (las leen la página y cli.py)
   server.py                 la sirve en localhost (lo usa start.bat)
   cli.py                    los comandos que usa Claude; único camino para escribir la base
   init_db.py                crea crm.db desde profile.json
@@ -161,7 +162,7 @@ Crean su propia base de ejemplo en una carpeta temporal; nunca tocan la tuya.
 El puntaje (0 a 100) suma el tipo de perfil, la experiencia que piden, el salario frente a tu mínimo, la modalidad y qué tan reciente es el aviso;
 una alerta de estafa o un requisito excluyente lo dejan en 0. Los tipos de perfil
 que reconoce hoy son `Auditoría/Revisoría`, `Contable/Financiero`, `QA` y `Otro` (`PUNTOS_PERFIL` en `scoring.py` y `scoring.js`, y
-las listas de `index.html`). Si buscas en otro rubro, cambia esos nombres **en los tres archivos a la vez** y corre las pruebas.
+la página). Si buscas en otro rubro, cambia esos nombres **en los tres archivos a la vez** y corre las pruebas.
 
 ## Privacidad
 

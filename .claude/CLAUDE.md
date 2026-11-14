@@ -5,7 +5,7 @@ CRM de postulaciones de empleo que se opera con Claude Code. Todo en español, s
 Este es el único archivo de instrucciones. Secciones, en orden:
 
 1. **Prohibiciones:** lo que Claude no puede hacer. Se lee primero y no se rompe.
-2. **Carpetas, Entorno y las Acciones 0 a 4:** qué hacer, paso a paso.
+2. **Dónde vive cada cosa, Entorno y las Acciones 0 a 4:** qué hacer, paso a paso.
 3. **Qué vacantes sirven y cómo escribir:** qué avisos se registran y cómo van las cartas y los mensajes.
 4. **La base del CRM:** cómo se lee y se escribe, y los formatos de entrada de `app/cli.py`.
 5. **Revisar o simplificar el código:** solo cuando el usuario lo pida.
@@ -38,18 +38,54 @@ Valen en toda acción y en toda sesión. "El usuario" es la persona dueña del C
 10. **No escribas contraseñas ni códigos de verificación, no aceptes condiciones y no subas documentos** en ningún sitio sin el
     "sí" del usuario.
 
-## Carpetas
+## Dónde vive cada cosa
 
-No se crean otras ni se dejan archivos sueltos.
-- Raíz (lo del usuario): `start.bat`, `README.md`, `LICENSE` y su `profile.json` (no se sube a git).
-- `resume/`: su HV de 2 páginas (`cv.pdf`) y, si quiere, la HV completa. No se sube a git.
-- `app/`: `crm.db`, la página (`index.html`), el código (`cli.py`, `storage.py`, `server.py`,
-  `scoring.py`, `scoring.js`, `init_db.py`) y sus pruebas (`tests.py`).
-- `.claude/` (lo de Claude): este archivo, `settings.json` (activa los hooks) y `guard.py` (el hook: bloquea escribir
-  `crm.db` por fuera de `cli.py` y pide confirmar cada envío de correo y cada adjunto en Chrome).
+**Regla: cada dato tiene un solo lugar.** Antes de guardar o buscar algo, se ubica su fila en estas tablas.
+- Si un dato ya tiene lugar, no se copia en otro: se lee de ahí.
+- Si algo no tiene fila, no se guarda: se le pregunta al usuario dónde va.
+- No se crean carpetas ni se dejan archivos sueltos. Las carpetas son cuatro: la raíz, `resume/`, `app/` y `.claude/`.
+
+**1. Los datos del usuario** (nunca se suben a git)
+
+| Información | Único lugar | Cómo se cambia |
+|---|---|---|
+| Vacantes, con su historial, notas, carta y el texto del aviso | `app/crm.db`, colección `vacantes` | `cli.py nuevas`, `cambios`, `aprobar`, `cerrar-vencidas`; el usuario, en la página |
+| Empresas y sus contactos | `app/crm.db`, colección `empresas` | `"contacto"` en `cambios.json`; el usuario, en la página |
+| Correos listos para enviar | `app/crm.db`, colección `borradores` | los crea `cli.py nuevas`; `"borrador"` en `cambios.json` los marca enviados |
+| Lo que se hizo cada día | `app/crm.db`, colección `corridas` | `cli.py registro` |
+| Ajustes de búsqueda, puntaje y seguimientos | `app/crm.db`, registro `config/ajustes` | solo el usuario, en la pestaña Ajustes |
+| Contacto, perfil, datos para formularios, logros y plantillas | `app/crm.db`, tablas `perfil`, `logros` y `plantillas` | `cli.py editar-perfil` (perfil y logros), con el "sí" del usuario |
+| La HV de 2 páginas (y la completa, si quiere) | `resume/cv.pdf` | solo el usuario |
+| Los datos para crear la base la primera vez | `profile.json`, en la raíz | solo en la Acción 0; después manda la base |
+
+**2. El programa** (`app/`, sí se sube a git)
+
+| Información | Único lugar |
+|---|---|
+| Listas válidas: etapas, resultados, alertas, tipos de historial, modalidades y contratos | `lists.js`. Las leen la página y `cli.py` |
+| Reglas del puntaje y ajustes de fábrica | `scoring.py` y `scoring.js`, gemelos: toda regla cambia en los dos |
+| Comandos que escriben la base, con sus validaciones | `cli.py` |
+| Esquema de la base y su lectura y escritura | `storage.py`. Lo usan `cli.py` y `server.py` |
+| La página | `index.html` (estructura y estilos) y `page.js` (su código). Las sirve `server.py`, junto con `scoring.js`, `lists.js` y la HV |
+| Crear la base y los datos de ejemplo | `init_db.py` |
+| Pruebas | `tests.py` |
+
+**3. Las instrucciones**
+
+| Información | Único lugar |
+|---|---|
+| Lo que Claude puede y no puede hacer, y cómo | este archivo (`.claude/CLAUDE.md`). No hay otro archivo de instrucciones |
+| Protecciones | `.claude/settings.json` (activa los hooks) y `.claude/guard.py` (el hook: bloquea escribir `crm.db` por fuera de `cli.py` y pide confirmar cada envío de correo y cada adjunto en Chrome) |
+| Guía para el usuario | `README.md`, en la raíz, junto a `start.bat` y `LICENSE` |
+
+**4. Lo temporal**
+
+| Información | Único lugar |
+|---|---|
+| `nuevas.json`, `cambios.json`, `registro.json`, `cambios-perfil.json` y las copias de prueba de la base | el scratchpad de la sesión. Nunca en el proyecto |
 
 **Al empezar cualquier acción:** correr `python "app/cli.py" perfil` (datos del usuario, logros y plantillas).
-`HOY` = fecha de hoy en `AAAA-MM-DD`. Los JSON de entrada se escriben en el scratchpad de la sesión.
+`HOY` = fecha de hoy en `AAAA-MM-DD`.
 
 ## Entorno
 
@@ -114,6 +150,7 @@ Cómo van las postulaciones que ya están en el CRM. Se pide con "Leer y revisar
 
    Cada entrada lleva `"id"` (la vacante) y `"texto"` (qué pasó + fuente). Si aparece un contacto real (nombre, correo, teléfono),
    va en la misma entrada como `"contacto"`.
+   Si la novedad es una entrevista, ofrecerle al usuario "Preparar entrevista" en el Resumen.
 5. **Actualizar el CRM:** `python "app/cli.py" cambios cambios.json HOY`.
 6. **Con el "sí" del usuario** a cerrar las vencidas sin contacto (grupo `SIN_CONTACTO`): `python "app/cli.py" cerrar-vencidas HOY`.
 
@@ -128,6 +165,8 @@ Vacantes nuevas, **solo las publicadas en la última semana** (fecha de publicac
 3. Decidir cada vacante con la tabla "Qué hacer con cada aviso".
 4. Anotar cada una en `nuevas.json` (formato en "La base del CRM"), con el texto completo del aviso en `"aviso"`:
    así queda el registro aunque la empresa borre la publicación.
+   Si el aviso pide como deseable (no obligatorio) algo que no está en la HV ni en `cli.py perfil`, va en `"notas"` como
+   `"Brechas: <qué pide>"`, con las palabras del aviso. Las brechas no se agregan a la HV ni a la carta: son para que el usuario decida.
 5. **Revisar las cartas** antes de guardarlas, a mano: ningún dato que no esté en `cli.py perfil`, un solo logro (el más afín
    según "usar en"), el idioma del aviso. Corregir las que fallen. Después, `python "app/cli.py" nuevas nuevas.json HOY`.
    Si alguna dice `FALTA CARTA`, **no se guardó nada**: escribir esas cartas con las "Reglas para cartas, formularios y mensajes", agregarlas como
@@ -156,6 +195,9 @@ un WhatsApp, una llamada, un referido, un aviso compartido o un correo de otra c
 2. **Por portal:** postular cada aprobada en su portal, en el Chrome del usuario, con la HV de 2 páginas
    (`resume/cv.pdf`), la carta y las respuestas de `cli.py perfil`, a ritmo humano. Detenerse ante login,
    CAPTCHA, una pregunta sin dato, una prueba técnica o cualquier cobro.
+   **Antes de postular, abrir el `link` y comprobar que el aviso sigue abierto.** Si el portal dice que ya no recibe
+   postulaciones o el aviso no existe, no se postula; en `cambios.json`:
+   `{"id": "v120", "etapa": "cerrada", "resultado": "vacante_cerrada", "texto": "<lo que dice el portal>"}`.
 3. **Por correo:** leer el borrador (`python "app/cli.py" consulta "SELECT data FROM borradores WHERE id = 'b-v120-1'"`),
    mostrárselo al usuario y, con su "sí" a ese correo, enviarlo con la HV adjunta desde Gmail en Chrome (ver "Enviar un correo"). Luego en
    `cambios.json`: `{"id": "v120", "etapa": "postulada", "tipo": "postulacion", "borrador": "b-v120-1", "si_del_usuario": "<su sí>", "texto": "Postulación enviada por correo a <para>"}`.
@@ -163,6 +205,18 @@ un WhatsApp, una llamada, un referido, un aviso compartido o un correo de otra c
    `{"id": "v120", "etapa": "postulada", "tipo": "postulacion", "texto": "<confirmación del portal>"}`.
    Si se detuvo: `{"id": "v120", "texto": "<qué pasó>", "alertas_mas": ["preguntas_pendientes"], "notas_mas": "<qué falta>"}`.
 5. `python "app/cli.py" cambios cambios.json HOY`.
+
+## Preparar entrevista (cuando una vacante pasa a `en_proceso` por una entrevista, o cuando el usuario lo pida)
+
+1. Leer la vacante (`python "app/cli.py" consulta "SELECT data FROM vacantes WHERE id = 'v120'"`: aviso guardado, historial, notas)
+   y `cli.py perfil`.
+2. Escribirle al usuario, en el chat y en el idioma del aviso:
+   - 5 a 8 preguntas probables, sacadas de los requisitos del aviso. Cada una con el logro (L1–L5) o el dato de la HV que la responde.
+   - Lo que el aviso pide y la HV no tiene (las "Brechas" de las notas), con una respuesta honesta para cada una.
+   - 3 preguntas para hacerle a la empresa.
+3. Solo datos del aviso, del historial y de `cli.py perfil`. Nada inventado sobre la empresa ni sobre el usuario; si falta un dato, se le pregunta.
+4. En `cambios.json`: `{"id": "v120", "texto": "Entrevista preparada con el usuario en el chat"}` y, si dio la fecha de la entrevista,
+   `"proximaAccion": {"fecha": "AAAA-MM-DD", "texto": "Entrevista"}`. `python "app/cli.py" cambios cambios.json HOY`.
 
 ## Acción 4. Resumen
 
@@ -216,18 +270,16 @@ Reglas de registro:
 
 ## La base del CRM
 
-### Piezas
+### Cómo se usa
 
-| Qué | Dónde |
+Dónde está cada archivo: ver "Dónde vive cada cosa".
+
+| Qué | Cómo |
 |---|---|
 | La base (fuente de verdad) | `app/crm.db` (SQLite). No va a git: tiene datos personales. Se crea una vez con `python "app/init_db.py"` desde tu `profile.json`. **Un solo equipo a la vez:** si la guardas en una carpeta sincronizada (Drive, Dropbox…), cierra el CRM (`server.py`) antes de cambiar de equipo y espera a que termine de sincronizar. Esas nubes no unen cambios hechos en dos equipos: guardan una copia en conflicto (`crm (1).db`). Si aparece una, se le avisa al usuario y no se borra |
 | Escribir en la base | `python "app/cli.py" <comando> …` (nunca a mano) |
 | Leer la base | `python "app/cli.py" consulta "SELECT …"` (solo lectura) y `python "app/cli.py" perfil` |
 | Página del CRM | `start.bat` (doble clic) o `python "app/server.py"` → abre `http://localhost:8765` en el Chrome del usuario. Solo funciona en este computador |
-| Página | `app/index.html`. `server.py` la sirve junto con `scoring.js` y la HV |
-| Código de la base | `app/storage.py` (esquema y lectura/escritura), usado por `cli.py` y `server.py` |
-| Puntaje | `app/scoring.js` (página) y `app/scoring.py` (lo usa `cli.py`). Son gemelos: toda regla cambia en los dos |
-| HV de 2 páginas | `resume/cv.pdf` |
 | Crear la base | `python "app/init_db.py"` (con tu `profile.json`) o `--demo` (con vacantes de ejemplo). Nunca pisa una base existente |
 | Pruebas | `python "app/tests.py"`: unas 30 pruebas sobre una base de ejemplo temporal (nunca la tuya). Todas deben salir OK |
 
@@ -255,7 +307,7 @@ fechaPostulacion, proximaFecha, proximaTexto), `empresas_v` y `borradores_v`.
 Datos del usuario (tablas normales): `perfil` (secciones contacto, perfil, formularios y portafolio), `logros` (L1–L5),
 `plantillas` (A, B, C, F y G; `bloqueada` = 1 las deja fuera de uso) y `servicios` (opcional, vacía al crear). Para verlos todos: `python "app/cli.py" perfil`.
 
-Las listas válidas de etapas, resultados, alertas y tipos de historial están en `app/index.html` (la página); `cli.py` las lee de ahí.
+Las listas válidas están en `app/lists.js`; `cli.py` las lee de ahí como JSON (lo que va entre llaves debe ser JSON estricto).
 
 ### Consultas útiles
 
@@ -361,7 +413,7 @@ Solo cambia filas que ya existen (los nombres de `seccion` y `campo` son los que
 Solo cuando el usuario lo pida.
 
 Se trabaja sobre `cli.py`, `storage.py`, `server.py`, `scoring.py` y `scoring.js` (en `app/`)
-y `index.html` (la página, también en `app/`).
+y `index.html`, `page.js` y `lists.js` (la página, también en `app/`).
 
 1. **Orientarse antes de leer archivos:** buscar con Grep la función o el texto y leer solo esas líneas.
 2. **Antes de editar:** copiar `app/crm.db` al scratchpad y probar siempre con `--db <copia>`
@@ -375,9 +427,9 @@ y `index.html` (la página, también en `app/`).
    - Nunca quitar validaciones, manejo de errores, las transacciones ni el historial.
    - `server.py` sigue escuchando solo en 127.0.0.1 y rechazando pedidos de otro origen.
    - No tocar este archivo de instrucciones ni la base real. `.claude/` solo si el usuario lo pide (regla 8 de Prohibiciones).
-   - No dejar archivos sueltos ni carpetas nuevas: la estructura es la de "Carpetas".
+   - No dejar archivos sueltos ni carpetas nuevas: la estructura es la de "Dónde vive cada cosa".
    - Máximo 5 cambios por vez. Lo demás se lista como pendiente.
 5. **Verificar:** `python "app/tests.py"` (todas OK; incluye la paridad de `scoring.py` y `scoring.js` si hay node),
-   `python -m py_compile "app"/*.py` y `node --check "app/scoring.js"`. Repetir las salidas del paso 2
+   `python -m py_compile "app"/*.py` y `node --check` sobre `app/scoring.js`, `app/lists.js` y `app/page.js`. Repetir las salidas del paso 2
    sobre la copia: deben salir idénticas, salvo el cambio buscado. Un cambio de comportamiento lleva su prueba nueva en
    `tests.py`. Borrar `app/__pycache__/` al terminar.

@@ -348,7 +348,16 @@ class Servidor(Base):
         self.assertEqual(codigo, 200)
         self.assertEqual(len(json.loads(cuerpo)), self.consulta("SELECT count(*) FROM vacantes")[0][0])
         self.assertEqual(self.pedir("/")[0], 200)
-        self.assertEqual(self.pedir("/scoring.js")[0], 200)
+        for archivo in ("/scoring.js", "/lists.js", "/page.js"):
+            self.assertEqual(self.pedir(archivo)[0], 200, archivo)
+
+    def test_listas_compartidas(self):
+        # cli.py lee de lists.js las mismas listas que usa la página
+        self.assertEqual((cli.ETAPAS[0], cli.ETAPAS[-1]), ("descubierta", "cerrada"))
+        for lista, valor in ((cli.RESULTADOS, "sin_respuesta"), (cli.ALERTAS, "posible_estafa"), (cli.TIPOS_HIST, "postulacion"),
+                             (cli.MODALIDADES, "remoto"), (cli.CONTRATOS, "parcial")):
+            self.assertIn(valor, lista)
+        self.assertTrue(cli.SIN_NOVEDAD)
 
 
 if __name__ == "__main__":
