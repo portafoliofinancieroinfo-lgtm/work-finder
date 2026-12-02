@@ -1,4 +1,4 @@
-"""Escribe en el CRM (app/crm.db) sin pisar datos.
+"""Escribe en el CRM (App/crm.db) sin pisar datos.
 
 El modelo no edita la base a mano: llena un JSON de entrada simple (o usa un comando corto) y corre este
 script, que guarda todo en una sola transacción (o nada, si algo falla). El script se encarga de:
@@ -8,15 +8,15 @@ script, que guarda todo en una sola transacción (o nada, si algo falla). El scr
 Las listas de etapas, resultados, alertas, tipos y modalidades se leen de index.html (la página, una sola fuente).
 
 Uso:
-  python "app/cli.py" nuevas          <entrada.json> <AAAA-MM-DD>
-  python "app/cli.py" cambios         <entrada.json> <AAAA-MM-DD>
-  python "app/cli.py" vencidas        <AAAA-MM-DD>
-  python "app/cli.py" aprobar         <AAAA-MM-DD> <id> [<id> ...]
-  python "app/cli.py" cerrar-vencidas <AAAA-MM-DD>
-  python "app/cli.py" registro        <AAAA-MM-DD> <entrada.json>
-  python "app/cli.py" perfil
-  python "app/cli.py" editar-perfil   <entrada.json>
-  python "app/cli.py" consulta        "<SELECT ...>"
+  python "App/cli.py" nuevas          <entrada.json> <AAAA-MM-DD>
+  python "App/cli.py" cambios         <entrada.json> <AAAA-MM-DD>
+  python "App/cli.py" vencidas        <AAAA-MM-DD>
+  python "App/cli.py" aprobar         <AAAA-MM-DD> <id> [<id> ...]
+  python "App/cli.py" cerrar-vencidas <AAAA-MM-DD>
+  python "App/cli.py" registro        <AAAA-MM-DD> <entrada.json>
+  python "App/cli.py" perfil
+  python "App/cli.py" editar-perfil   <entrada.json>
+  python "App/cli.py" consulta        "<SELECT ...>"
 Con --db <ruta> al inicio se usa otra base (para pruebas).
 
 Ver "La base del CRM" en .claude/CLAUDE.md para el formato de cada entrada.

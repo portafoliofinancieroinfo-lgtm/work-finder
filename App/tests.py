@@ -1,4 +1,4 @@
-"""Pruebas del CRM: python "app/tests.py"   (o con -v para ver cada una)
+"""Pruebas del CRM: python "App/tests.py"   (o con -v para ver cada una)
 
 Nunca tocan tu base: crean una base de ejemplo (init_db.py --demo, con sus datos de ejemplo) en una carpeta temporal y
 cada prueba trabaja sobre su propia copia. Cubren el puntaje (y la paridad con scoring.js si hay node), los comandos de cli.py, que un ERROR no

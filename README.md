@@ -21,18 +21,18 @@ historial **quién autorizó cada envío**. Claude propone; tú dices "sí".
 ## Probarlo en 1 minuto (sin tus datos)
 
 ```bash
-python "app/init_db.py" --demo
-python "app/server.py"
+python "App/init_db.py" --demo
+python "App/server.py"
 ```
 
 Se crea una base con una persona y cuatro vacantes inventadas, y se abre `http://localhost:8765`.
-Borra `app/crm.db` antes de crear la tuya.
+Borra `App/crm.db` antes de crear la tuya.
 
 ## Montarlo con tus datos
 
 ### Paso 1. Reúne tus documentos
 
-1. Tu **hoja de vida de 2 páginas** en PDF. Guárdala como `resume/cv.pdf`: es la que se adjunta en las postulaciones por correo.
+1. Tu **hoja de vida de 2 páginas** en PDF. Guárdala como `Resume/cv.pdf`: es la que se adjunta en las postulaciones por correo.
 2. Tu hoja de vida completa (opcional), para sacar logros y fechas exactas.
 3. Una lista de **3 a 5 logros con cifras reales** (qué hiciste, cuánto, en qué empresa). Las cartas usan uno solo por vacante, el más afín al cargo.
 4. Tus **datos de formularios**: ciudad, aspiración salarial, nivel de inglés, software que manejas, si estás autorizado para trabajar donde buscas.
@@ -41,7 +41,7 @@ Borra `app/crm.db` antes de crear la tuya.
 ### Paso 2. Llena `profile.json`
 
 ```bash
-python "app/init_db.py" --plantilla
+python "App/init_db.py" --plantilla
 ```
 
 Eso crea `profile.json` con datos de ejemplo. Cámbialos por los tuyos. `profile.json` está en `.gitignore`: no se sube.
@@ -71,13 +71,13 @@ Con Claude Code puedes saltarte la edición a mano: abre la carpeta, escribe **"
 ### Paso 3. Crea tu base
 
 ```bash
-python "app/init_db.py"
+python "App/init_db.py"
 ```
 
 Revisa que todo quedó bien:
 
 ```bash
-python "app/cli.py" perfil
+python "App/cli.py" perfil
 ```
 
 `init_db.py` nunca pisa una base que ya existe. Se detiene si tu nombre, teléfono o correo siguen siendo los del ejemplo, si dejaste
@@ -88,7 +88,7 @@ un `<marcador>` sin llenar o si un ajuste de búsqueda tiene un tipo o un nombre
 Doble clic en `start.bat` (Windows) o:
 
 ```bash
-python "app/server.py"
+python "App/server.py"
 ```
 
 Se abre `http://localhost:8765`. Solo escucha en tu equipo (127.0.0.1). En la pestaña **Ajustes** puedes cambiar después los casos de búsqueda.
@@ -121,14 +121,14 @@ Necesitas crear en Gmail las etiquetas que usa la Acción 1 (Postulaciones, Acti
 ```
 start.bat      doble clic: abre el CRM en el navegador
 profile.json   tus datos (lo crea init_db.py --plantilla; no se sube a git)
-resume/        tu cv.pdf de 2 páginas (no se sube a git)
+Resume/        tu cv.pdf de 2 páginas (no se sube a git)
 README.md      esta guía
 ```
 
 **El programa** (no hace falta abrirlo):
 
 ```
-app/
+App/
   crm.db                    la base: vacantes, empresas, historial (no se sube a git)
   index.html   page.js      la página del CRM y su código
   lists.js                  etapas, resultados, alertas y demás listas válidas (las leen la página y cli.py)
@@ -152,7 +152,7 @@ app/
 ## Pruebas
 
 ```bash
-python "app/tests.py"
+python "App/tests.py"
 ```
 
 Crean su propia base de ejemplo en una carpeta temporal; nunca tocan la tuya.
@@ -166,7 +166,7 @@ la página). Si buscas en otro rubro, cambia esos nombres **en los tres archivos
 
 ## Privacidad
 
-- `crm.db`, `profile.json` y `resume/` están en `.gitignore`: tu información no se sube.
+- `crm.db`, `profile.json` y `Resume/` están en `.gitignore`: tu información no se sube.
 - Si guardas la carpeta en Drive, Dropbox u otra nube, la base viaja con ella: usa **un solo equipo a la vez** (ver "La base del CRM" en `.claude/CLAUDE.md`).
 - Antes de publicar un fork, revisa con `git status` que no haya subido nada tuyo.
 

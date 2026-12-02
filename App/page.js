@@ -71,7 +71,7 @@
       if (reintentar && e && e.code === "conflict") throw e;
       toast(e && e.code === "not_found" ? "No se pudo guardar: ese registro ya no existe en la base."
         : e && e.code === "conflict" ? "No se guardó: el registro cambió mientras lo editabas (una acción de Claude u otra pestaña). En unos segundos se recarga: vuelve a intentarlo."
-        : "No se pudo guardar. Revisa que \"app/server.py\" siga abierto e intenta de nuevo.", true);
+        : "No se pudo guardar. Revisa que \"App/server.py\" siga abierto e intenta de nuevo.", true);
       throw e;
     }
   }
@@ -108,7 +108,7 @@
     await actualizarVacante(id, cambios, { tipo: "cambio_etapa", texto: txt + " · desde el CRM" });
   }
 
-  // ---------- Base local (app/server.py sobre app/crm.db) ----------
+  // ---------- Base local (App/server.py sobre App/crm.db) ----------
   // Misma forma que usaba la página: collection().limit().orderBy().onSnapshot y doc().get/set/update/onSnapshot.
   // ponytail: se refresca cada 5 s y después de cada escritura; otra pestaña abierta tarda hasta 5 s en ver un cambio.
   async function dbLocal() {
@@ -173,7 +173,7 @@
     render();
     const db = await dbLocal();
     if (!db) {
-      bannerMsg("No se pudo abrir la base del CRM. Abre el CRM con: python \"app/server.py\"", true);
+      bannerMsg("No se pudo abrir la base del CRM. Abre el CRM con: python \"App/server.py\"", true);
       S.cargado = { vac: true, emp: true, bor: true }; render(); return;
     }
     S.db = db;

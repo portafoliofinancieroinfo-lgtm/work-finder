@@ -1,10 +1,10 @@
-"""Crea la base del CRM (app/crm.db) a partir de tu profile.json.
+"""Crea la base del CRM (App/crm.db) a partir de tu profile.json.
 
 Uso:
-  python "app/init_db.py"                 crea la base con tus datos (profile.json en la carpeta principal)
-  python "app/init_db.py" --plantilla     escribe profile.json con datos de ejemplo para que pongas los tuyos
-  python "app/init_db.py" --demo          la crea con vacantes de ejemplo para probar el CRM
-  python "app/init_db.py" --perfil otro.json --db otra.db
+  python "App/init_db.py"                 crea la base con tus datos (profile.json en la carpeta principal)
+  python "App/init_db.py" --plantilla     escribe profile.json con datos de ejemplo para que pongas los tuyos
+  python "App/init_db.py" --demo          la crea con vacantes de ejemplo para probar el CRM
+  python "App/init_db.py" --perfil otro.json --db otra.db
 
 Nunca pisa una base que ya existe: si ya hay una, se detiene. Si algo falla no deja nada a medias.
 Los datos van en profile.json: --plantilla lo crea y tú lo llenas (ver el README). Solo usa la biblioteca estándar.
@@ -281,4 +281,4 @@ if __name__ == "__main__":
     perfil = EJEMPLO if a.demo and not os.path.exists(a.perfil) else cargar(a.perfil)
     crear(a.db, perfil, demo=a.demo)
     print("Listo: %s" % a.db)
-    print("Siguiente paso: abre el CRM con 'start.bat' (o python \"app/server.py\").")
+    print("Siguiente paso: abre el CRM con 'start.bat' (o python \"App/server.py\").")

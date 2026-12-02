@@ -1,4 +1,4 @@
-"""app del CRM: un archivo SQLite, app/crm.db.
+"""app del CRM: un archivo SQLite, App/crm.db.
 
 Cada colección (vacantes, empresas, borradores, config, corridas) es una tabla (id, data) con el documento
 en JSON, igual que lo usan cli.py, scoring.py y la página. Las vistas *_v sacan columnas para consultar.

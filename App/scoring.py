@@ -1,8 +1,8 @@
 """Gemelo en Python de scoring.js, para calificar vacantes en las corridas.
 
 Las reglas deben coincidir con scoring.js. Uso desde la línea de comandos:
-    python "app/scoring.py" vacante.json [ajustes.json] [AAAA-MM-DD]
-    python "app/scoring.py" --paridad <ruta de crm.db> <AAAA-MM-DD>
+    python "App/scoring.py" vacante.json [ajustes.json] [AAAA-MM-DD]
+    python "App/scoring.py" --paridad <ruta de crm.db> <AAAA-MM-DD>
 --paridad califica todas las vacantes de esa base con este archivo y con scoring.js (necesita node) y dice si coinciden.
 """
 import json

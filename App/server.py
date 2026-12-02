@@ -1,4 +1,4 @@
-"""Abre el CRM en este computador: python "app/server.py" [--db ruta] [--sin-navegador]
+"""Abre el CRM en este computador: python "App/server.py" [--db ruta] [--sin-navegador]
 
 Sirve la página (index.html, sus scripts scoring.js, lists.js y page.js, y la HV) y una API mínima sobre crm.db:
   GET  /api/<coleccion>        -> [{"id", "data"}, ...]
@@ -23,7 +23,7 @@ PUERTO = 8765
 HOSTS = {"127.0.0.1:%d" % PUERTO, "localhost:%d" % PUERTO}
 ARCHIVOS = {"/": (os.path.join(AQUI, "index.html"), "text/html; charset=utf-8"),
             **{"/" + n: (os.path.join(AQUI, n), "text/javascript; charset=utf-8") for n in ("scoring.js", "lists.js", "page.js")},
-            "/hv/cv.pdf": (os.path.join(RAIZ, "resume", "cv.pdf"), "application/pdf")}
+            "/hv/cv.pdf": (os.path.join(RAIZ, "Resume", "cv.pdf"), "application/pdf")}
 
 
 def ajustes_invalidos(a):

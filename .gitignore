@@ -1,11 +1,11 @@
 # Tus datos nunca se suben
 profile.json
-app/crm.db
-app/crm.db-*
-app/crm.db.nuevo
-app/crm (*.db
-resume/*
-!resume/README.md
+App/crm.db
+App/crm.db-*
+App/crm.db.nuevo
+App/crm (*.db
+Resume/*
+!Resume/README.md
 *.local.json
 .claude/settings.local.json
 
