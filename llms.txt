@@ -1,0 +1,9 @@
+# work-finder (Finder Work)
+
+> CRM local de postulaciones de empleo en Python + SQLite + interfaz web en 127.0.0.1:8765.
+
+## Documentación principal
+- [AGENTS.md](AGENTS.md): contrato operativo, estructura y verificación.
+- [Documentacion/1_PROGRAMA.md](Documentacion/1_PROGRAMA.md): visión general y componentes en `App/`.
+- [Documentacion/adr/001-arquitectura.md](Documentacion/adr/001-arquitectura.md): decisión de persistencia transaccional.
+- [README.md](README.md): guía de instalación y uso.
