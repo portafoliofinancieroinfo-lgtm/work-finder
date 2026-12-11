@@ -172,4 +172,4 @@ la página). Si buscas en otro rubro, cambia esos nombres **en los tres archivos
 
 ## Licencia
 
-MIT. Ver [LICENSE](LICENSE).
+Propietaria (todos los derechos reservados). Ver [LICENSE](LICENSE).
