@@ -24,6 +24,7 @@
   --bad: #b3261e;
   --bad-soft: #fbe3e1;
   --shadow: 0 1px 2px rgba(21,32,59,.06), 0 8px 24px rgba(21,32,59,.08);
+  --scrim: rgba(8,12,22,.4);
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -34,14 +35,14 @@
     --paper: #0d121d; --sheet: #151c2b; --ink: #e4e8f1; --ink-2: #a4aec5; --ink-3: #8590a9;
     --rule: #262f45; --accent: #92a9ff; --accent-soft: #1d2747; --due: #f0a746; --due-soft: #33240f;
     --ok: #5cc794; --ok-soft: #12291f; --bad: #ff8d84; --bad-soft: #3a1714;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); --scrim: rgba(0,0,0,.55); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0d121d; --sheet: #151c2b; --ink: #e4e8f1; --ink-2: #a4aec5; --ink-3: #8590a9;
   --rule: #262f45; --accent: #92a9ff; --accent-soft: #1d2747; --due: #f0a746; --due-soft: #33240f;
   --ok: #5cc794; --ok-soft: #12291f; --bad: #ff8d84; --bad-soft: #3a1714;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); --scrim: rgba(0,0,0,.55); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -166,7 +167,7 @@ label.f textarea { min-height: 200px; resize: vertical; line-height: 1.5; font-f
 label.chk { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
 
 /* Folio lateral */
-.scrim { position: fixed; inset: 0; background: rgba(8,12,22,.4); z-index: 40; }
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 40; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100%); z-index: 41; background: var(--sheet); box-shadow: var(--shadow); overflow-y: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 18px; align-content: start; }
 .drawer .dh { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
 .drawer .dh h2 { font-size: 1.3rem; }
@@ -219,7 +220,7 @@ label.chk { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
   <section class="view" id="v-ajustes" hidden></section>
 </main>
 <div id="overlay"></div>
-<div id="toast-slot"></div>
+<div id="toast-slot" role="alert" aria-live="polite"></div>
 
 <script src="scoring.js"></script>
 <script src="lists.js"></script>
